@@ -34,6 +34,6 @@ As páginas de projeto ficam em `projetos/`, com o visual em `css/projeto.css`. 
 | Instagram e LinkedIn | rodapé do `index.html`: coloque o link e apague `hidden` |
 | Cores | `css/style.css`, bloco `:root` |
 | Sua foto | `assets/img/bruna.jpg` (mesma proporção, 595 x 734) |
-| Imagem do link compartilhado | em `index.html`, na linha `og:image`, coloque o endereço completo do site |
+| Endereço do site e imagem do link compartilhado | linhas `og:url`, `og:image` e `canonical` no topo de cada página, e `sitemap.xml` |
 
 Fonte: Sora, licença SIL Open Font License (`assets/fonts/OFL.txt`).
