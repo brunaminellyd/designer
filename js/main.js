@@ -30,7 +30,7 @@ PROJETOS.forEach((p, i) => {
   if (p.imagem) {
     const corpo = [
       el("img", { src: p.imagem, alt: `${p.cliente}: ${p.feito}`, loading: "lazy" }),
-      el("figcaption", {}, el("b", { textContent: p.cliente }), p.feito)
+      el("figcaption", {}, el("b", { textContent: p.cliente }), p.ramo ? el("i", { textContent: p.ramo }) : "", p.feito)
     ];
     if (p.link) fig.append(el("a", { href: p.link, ...(p.link.startsWith("http") ? { target: "_blank", rel: "noopener" } : {}) }, ...corpo));
     else fig.append(...corpo);
@@ -124,7 +124,7 @@ form.addEventListener("submit", async e => {
     form.reset();
     aviso.append(el("b", { textContent: "Mensagem enviada." }), el("p", { textContent: `Obrigada, ${dados.nome}. Vou responder em ${dados.email}.` }));
   } catch {
-    const texto = `Oi, Bruna! Sou ${dados.nome} ${dados.sobrenome}`.trim() + ` (${dados.email}).\n\n${dados.mensagem}`;
+    const texto = `Oi, Bruna! Sou ${dados.nome} (${[dados.email, dados.whatsapp].filter(Boolean).join(", ")}).\n\n${dados.mensagem}`;
     aviso.append(
       el("b", { textContent: "A mensagem não foi enviada." }),
       el("p", { textContent: "O serviço de envio não respondeu. Seu texto continua aqui: tente de novo ou mande pelo WhatsApp." }),
@@ -134,3 +134,9 @@ form.addEventListener("submit", async e => {
   botao.disabled = false; botao.textContent = "Enviar mensagem";
   aviso.focus();
 });
+
+// Botão "Topo": aparece depois de descer a página
+const subir = document.querySelector(".subir");
+const verSubir = () => { subir.hidden = scrollY < 900; };
+addEventListener("scroll", verSubir, { passive: true });
+verSubir();

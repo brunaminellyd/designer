@@ -6,3 +6,9 @@ if ("IntersectionObserver" in window) {
   }), { threshold: .3 });
   blocos.forEach(b => olho.observe(b));
 } else blocos.forEach(b => b.classList.add("visto"));
+
+// Botão "Topo": aparece depois de descer a página
+const subir = document.querySelector(".subir");
+const verSubir = () => { subir.hidden = scrollY < 900; };
+addEventListener("scroll", verSubir, { passive: true });
+verSubir();

@@ -1,6 +1,11 @@
 /* Páginas de projeto. As cores do cliente ficam em --c1 e --c2, no <body> da página. */
 main img{width:100%;height:auto}
-.voltar{margin-left:auto}
+.topo-linha .botao-p:last-child{margin-left:auto}
+.voltar,.voltar-fim{gap:8px;background:var(--ciano);color:var(--preto)}
+.voltar{padding-inline:14px 18px}
+.voltar:hover{background:var(--preto);color:#fff}
+.voltar-fim{background:transparent;box-shadow:inset 0 0 0 2px var(--preto)}
+.voltar-fim:hover{background:var(--preto);color:#fff}
 .p-abre{background:var(--rosa)}
 .p-abre-grade{display:grid;grid-template-columns:7fr 5fr;gap:16px 48px;align-items:end;padding-block:clamp(32px,5vw,64px)}
 .p-abre h1{font-weight:700;font-size:clamp(2.75rem,1.6rem + 5vw,6rem);line-height:1;letter-spacing:-.035em}
@@ -204,3 +209,13 @@ main img{width:100%;height:auto}
 .cv-fotos{margin-top:clamp(32px,4vw,56px)}
 .cv-solta{margin-top:clamp(24px,3vw,40px)}
 @media (max-width:760px){.p-abre-cv + img{aspect-ratio:5/4;object-fit:cover}}
+
+.cv-menu{background:var(--preto);color:#fff;padding:22px 0}
+.cv-menu .caixa{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center}
+.cv-menu .caixa>div{display:flex;flex-wrap:wrap;gap:0 24px}
+.cv-menu a{display:inline-flex;align-items:center;min-height:44px;color:#fff;text-decoration-thickness:2px;text-underline-offset:6px}
+.cv-menu a:hover{color:var(--ciano)}
+.p-secao[id]{scroll-margin-top:64px}
+.voltar svg,.voltar-fim svg{flex:none}
+@media (max-width:760px){.topo .voltar{order:-1}}
+@media (max-width:360px){.topo .logo{width:80px}}
