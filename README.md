@@ -31,9 +31,17 @@ As páginas de projeto ficam em `projetos/`, com o visual em `css/projeto.css`. 
 | Textos | `index.html` |
 | Depoimentos | `js/depoimentos.js` |
 | Número do WhatsApp | `js/main.js`, primeira linha, e o texto do contato em `index.html` |
-| Instagram e LinkedIn | rodapé do `index.html`: coloque o link e apague `hidden` |
+| LinkedIn | rodapé do `index.html`: coloque o link e apague `hidden` |
 | Cores | `css/style.css`, bloco `:root` |
 | Sua foto | `assets/img/bruna.jpg` (mesma proporção, 595 x 734) |
 | Endereço do site e imagem do link compartilhado | linhas `og:url`, `og:image` e `canonical` no topo de cada página, e `sitemap.xml` |
 
 Fonte: Sora, licença SIL Open Font License (`assets/fonts/OFL.txt`).
+
+## Endereço
+
+O site fica em `https://brunaminelly.com.br`. O arquivo `CNAME`, criado pelo GitHub, guarda esse domínio: não apague.
+
+## Projeto novo
+
+No fim de cada página em `projetos/` há um bloco "Próximo projeto". Ao criar uma página, ajuste esse link na anterior e na nova.

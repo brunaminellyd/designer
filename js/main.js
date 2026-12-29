@@ -92,17 +92,36 @@ passar.addEventListener("click", e => {
 // Formulário
 const form = document.getElementById("formulario"), aviso = document.getElementById("aviso");
 form.noValidate = true;
+const zapCampo = document.getElementById("whatsapp"), emailCampo = document.getElementById("email");
+// Basta um contato: WhatsApp ou e-mail
+const problema = campo => {
+  const valor = campo.value.trim();
+  if (campo === zapCampo) {
+    if (!valor && !emailCampo.value.trim()) return "Deixe seu WhatsApp ou seu e-mail para eu responder.";
+    const digitos = valor.replace(/\D/g, "").length;
+    return valor && (digitos < 10 || digitos > 15) ? campo.dataset.erro : "";
+  }
+  return campo.checkValidity() && (!campo.required || valor) ? "" : campo.dataset.erro;
+};
 const conferir = campo => {
   const caixa = campo.parentElement; let erro = caixa.querySelector(".erro");
-  const vale = campo.checkValidity() && (!campo.required || campo.value.trim() !== "");
-  if (vale) { erro?.remove(); campo.removeAttribute("aria-invalid"); campo.removeAttribute("aria-describedby"); return true; }
+  const texto = problema(campo), dica = campo.closest("form").querySelector("#dica-contato");
+  const base = campo === zapCampo || campo === emailCampo ? dica.id : "";
+  if (!texto) {
+    erro?.remove(); campo.removeAttribute("aria-invalid");
+    if (base) campo.setAttribute("aria-describedby", base); else campo.removeAttribute("aria-describedby");
+    return true;
+  }
   if (!erro) { erro = el("span", { className: "erro", id: `erro-${campo.id}` }); caixa.append(erro); }
-  erro.textContent = campo.dataset.erro;
-  campo.setAttribute("aria-invalid", "true"); campo.setAttribute("aria-describedby", erro.id);
+  erro.textContent = texto;
+  campo.setAttribute("aria-invalid", "true"); campo.setAttribute("aria-describedby", `${erro.id} ${base}`.trim());
   return false;
 };
 const campos = [...form.querySelectorAll(".campo input, .campo textarea")];
-campos.forEach(c => c.addEventListener("input", () => { if (c.hasAttribute("aria-invalid")) conferir(c); }));
+campos.forEach(c => c.addEventListener("input", () => {
+  if (c.hasAttribute("aria-invalid")) conferir(c);
+  if (c === emailCampo && zapCampo.hasAttribute("aria-invalid")) conferir(zapCampo);
+}));
 
 form.addEventListener("submit", async e => {
   e.preventDefault();
@@ -110,7 +129,7 @@ form.addEventListener("submit", async e => {
   const ruins = campos.filter(c => !conferir(c));
   if (ruins.length) { ruins[0].focus(); return; }
 
-  const botao = form.querySelector("button"), dados = Object.fromEntries(new FormData(form));
+  const botao = form.querySelector("button"), dados = Object.fromEntries([...new FormData(form)].filter(([, v]) => v.trim()));
   if (dados._honey) return;
   botao.disabled = true; botao.textContent = "Enviando...";
   try {
@@ -122,7 +141,7 @@ form.addEventListener("submit", async e => {
     const resposta = await r.json();
     if (!r.ok || String(resposta.success) !== "true") throw new Error(resposta.message);
     form.reset();
-    aviso.append(el("b", { textContent: "Mensagem enviada." }), el("p", { textContent: `Obrigada, ${dados.nome}. Vou responder em ${dados.email}.` }));
+    aviso.append(el("b", { textContent: "Mensagem enviada." }), el("p", { textContent: `Obrigada, ${dados.nome}. Vou responder ${dados.whatsapp ? `no WhatsApp ${dados.whatsapp}` : `em ${dados.email}`}.` }));
   } catch {
     const texto = `Oi, Bruna! Sou ${dados.nome} (${[dados.email, dados.whatsapp].filter(Boolean).join(", ")}).\n\n${dados.mensagem}`;
     aviso.append(

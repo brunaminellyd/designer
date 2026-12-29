@@ -53,7 +53,16 @@ main img{width:100%;height:auto}
 
 .p-fim{background:var(--ciano);padding-block:var(--vao)}
 .p-fim p{margin-top:16px;font-size:1.125rem}
-.p-fim .botao:hover{background:#fff}
+.p-fim .botao:hover{background:#fff;color:var(--preto)}
+.p-fim .voltar-fim:hover{background:var(--preto);color:#fff}
+
+/* Próximo projeto */
+.proximo{background:var(--rosa);padding-block:clamp(40px,5vw,72px)}
+.proximo a{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px clamp(24px,5vw,64px);align-items:center;text-decoration:none}
+.proximo img{aspect-ratio:3/2;object-fit:cover}
+.proximo p{margin-top:12px;font-size:1.125rem}
+.proximo .link{margin-top:12px;text-decoration:underline;text-decoration-thickness:2px}
+.proximo a:hover .link{text-decoration-thickness:4px}
 
 .campo-logo{display:grid;place-items:center;padding:clamp(56px,9vw,130px) var(--lado)}
 .campo-logo svg{width:min(100%,1000px);height:auto}
@@ -219,3 +228,4 @@ main img{width:100%;height:auto}
 .voltar svg,.voltar-fim svg{flex:none}
 @media (max-width:760px){.topo .voltar{order:-1}}
 @media (max-width:360px){.topo .logo{width:80px}}
+@media (max-width:760px){.proximo a{grid-template-columns:1fr}}
